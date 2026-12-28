@@ -35,3 +35,4 @@ struct neural_network main_network;
 
 int image_reader();
 int neural_network_init();
+float randn(float, float);
