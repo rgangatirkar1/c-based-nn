@@ -29,7 +29,7 @@ int image_reader() {
     fseek(label_file, 8, SEEK_SET);
 
 
-    for (int i = 0; i < 1000; i++) {
+    for (int i = 0; i < NO_TRAINING_EXAMPLES; i++) {
         fread(temp_pixels, INPUT_SIZE, 1, image_file);
         fread(&temp_label, sizeof(uint8_t), 1, label_file);
         

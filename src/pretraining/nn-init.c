@@ -3,15 +3,16 @@
 
 extern struct neural_network main_network; 
 
+/* initializes the main neural network for training */
 int neural_network_init() {
-
     /*uses He initialization to initialize weights of neural network */
     struct neural_network *temp = &main_network;
 
     // initialize input -> h1
     for (int i = 0; i < INPUT_SIZE; i++) {
         for (int j = 0; j < HIDDEN_LAYER_ONE_SIZE; j++) {
-            (temp -> input_weights)[i][j] = randn(0, sqrt(2/INPUT_SIZE));
+            (temp -> input_weights)[i][j] = randn(0, sqrt(2.0/INPUT_SIZE));
+           // fprintf(stdout, "weight: %f\n", (temp -> input_weights)[i][j]);
         }
     }
 
@@ -19,7 +20,8 @@ int neural_network_init() {
     for (int i = 0; i < HIDDEN_LAYER_ONE_SIZE; i++) {
         (temp -> h1bias)[i] = 0;
         for (int j = 0; j < HIDDEN_LAYER_TWO_SIZE; j++) {
-            (temp -> h1weights)[i][j] = randn(0, sqrt(2/HIDDEN_LAYER_ONE_SIZE));
+            (temp -> h1weights)[i][j] = randn(0, sqrt(2.0/HIDDEN_LAYER_ONE_SIZE));
+            // fprintf(stdout, "weight: %f\n", (temp -> h1weights)[i][j]);
         }
     }
 
@@ -27,7 +29,8 @@ int neural_network_init() {
     for (int i = 0; i < HIDDEN_LAYER_TWO_SIZE; i++) {
         (temp -> h2bias)[i] = 0;
         for (int j = 0; j < OUTPUT_SIZE; j++) {
-          (temp -> h2weights)[i][j] = randn(0, sqrt(2/HIDDEN_LAYER_TWO_SIZE));
+          (temp -> h2weights)[i][j] = randn(0, sqrt(2.0/HIDDEN_LAYER_TWO_SIZE));
+         //  fprintf(stdout, "weight: %f\n", (temp -> h2weights)[i][j]);
         }
     }
 
@@ -69,6 +72,7 @@ float randn (float mu, float sigma) {
   X2 = U2 * mult;
  
   call = !call;
- 
+  
+  fprintf(stdout, "weight is: %f\n", (mu + sigma * (float) X1));
   return (mu + sigma * (float) X1);
 }

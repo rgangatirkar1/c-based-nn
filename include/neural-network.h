@@ -2,6 +2,7 @@
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
+#include <math.h>
 
 /*
 basic definitions for neural network, built on top of each other
@@ -10,7 +11,7 @@ basic definitions for neural network, built on top of each other
 #define HIDDEN_LAYER_ONE_SIZE 512
 #define HIDDEN_LAYER_TWO_SIZE 128
 #define OUTPUT_SIZE 10
-#define NO_TRAINING_EXAMPLES 30000
+#define NO_TRAINING_EXAMPLES 60000
 
 
 struct training_example {
@@ -28,11 +29,15 @@ struct neural_network {
     float h2weights[HIDDEN_LAYER_TWO_SIZE][OUTPUT_SIZE];
     float outbias[OUTPUT_SIZE];
     float output[OUTPUT_SIZE];
+    float softmaxed_output[OUTPUT_SIZE];
 };
 
 struct neural_network main_network; 
-
+float loss;
+float accuracy;
 
 int image_reader();
 int neural_network_init();
 float randn(float, float);
+float ReLU(float);
+void softmax();
