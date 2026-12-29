@@ -41,3 +41,6 @@ int neural_network_init();
 float randn(float, float);
 float ReLU(float);
 void softmax();
+void forward_pass();
+float calculate_loss();
+void stochastic_gd();

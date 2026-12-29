@@ -46,8 +46,6 @@ int neural_network_init() {
 Marsaglia polar method helper function to generate random normal numbers
 Source: https://phoxis.org/2013/05/04/generating-random-numbers-from-normal-distribution-in-c/
 */
-
-
 float randn (float mu, float sigma) {
   float U1, U2, W, mult;
   static float X1, X2;
