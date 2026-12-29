@@ -46,7 +46,7 @@ void forward_pass() {
 
 
         for (int j = 0; j < OUTPUT_SIZE; j++) {
-            for (int x = 0; x < HIDDEN_LAYER_TWO_SIZE x++) {
+            for (int x = 0; x < HIDDEN_LAYER_TWO_SIZE; x++) {
                 (temp -> output)[j] += (temp -> h1weights)[x][j] * intermediate_h1[x];
             }
             (temp -> output)[j] += (temp -> outbias[j]);
@@ -55,8 +55,8 @@ void forward_pass() {
         softmax();
 
         //maintain running average loss
-        loss += (calculate_loss() - loss) / (i+1);
-        
+        loss += (calculate_loss(curr_example) - loss) / (i+1);
+        fprintf(stdout, "Current averaage loss: %f\n", loss);
         //clear intermediates for next run
         memset(intermediate_h1, 0, HIDDEN_LAYER_ONE_SIZE);
         memset(intermediate_h2, 0, HIDDEN_LAYER_TWO_SIZE);

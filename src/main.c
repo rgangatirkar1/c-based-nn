@@ -7,8 +7,6 @@ extern struct neural_network main_network;
 int main() {
     image_reader();
     neural_network_init();
-    struct neural_network *temp = &main_network;
-
-    
+    forward_pass();
     return 0;
 }
